@@ -1,0 +1,7 @@
+[
+  {"name": "Obtainium", "repo": "ImranR98/Obtainium", "category": "Alat", "desc": "Pantau dan update aplikasi langsung dari sumbernya."},
+  {"name": "NewPipe", "repo": "TeamNewPipe/NewPipe", "category": "Hiburan", "desc": "Pemutar video ringan dan open source."},
+  {"name": "LocalSend", "repo": "localsend/localsend", "category": "Alat", "desc": "Kirim file antar perangkat lewat Wi-Fi tanpa internet."},
+  {"name": "Read You", "repo": "ReadYouApp/ReadYou", "category": "Bacaan", "desc": "Pembaca RSS dengan tampilan rapi."},
+  {"name": "Seal", "repo": "JunkFood02/Seal", "category": "Alat", "desc": "Pengunduh video dan audio berbasis yt-dlp."}
+]
