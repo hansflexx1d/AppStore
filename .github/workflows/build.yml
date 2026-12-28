@@ -1,0 +1,34 @@
+name: Build APK
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Bongkar zip
+        run: if [ -f rak.zip ]; then unzip -o rak.zip && rm rak.zip; fi
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+      - run: gradle assembleDebug --no-daemon
+      - name: Simpan kode sumber ke repo
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A -- . ':!.github'
+          git diff --cached --quiet || (git commit -m "Bongkar kode sumber" && git push)
+      - name: Rilis APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp app/build/outputs/apk/debug/app-debug.apk rak.apk
+          gh release create "build-${{ github.run_number }}" rak.apk --title "Rak build ${{ github.run_number }}" --notes "APK otomatis"
